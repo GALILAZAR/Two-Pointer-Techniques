@@ -1,20 +1,27 @@
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        HashMap<Integer,Integer> map = new HashMap<>();
+
+        Map<Integer,Integer> map = new HashMap<>();
+
         for(int i = 0; i<nums.length; i++)
         {
-            int search = target-nums[i];
+            int needed = target - nums[i];  
+            
 
-            if(map.containsKey(search))
+            if(map.containsKey(needed))
             {
-                return new int[]{map.get(search),i};
+                return new int []{map.get(needed),i};
             }
             else
             {
                 map.put(nums[i],i);
             }
         }
-        return new int[]{};
-        
+        return new int []{};
+
+
     }
 }
+
+// 9 - 2 = 7   2-0;
+// 9 - 7 = 2   
