@@ -1,0 +1,20 @@
+class Solution {
+    public int countBinarySubstrings(String s) {
+         int prevGroupSize = 0;
+    int currGroupSize = 1;
+    int count = 0;
+    for (int i = 1; i < s.length(); i++) {
+        if (s.charAt(i) == s.charAt(i - 1)) {
+            currGroupSize++;
+        } else {
+            prevGroupSize = currGroupSize;
+            currGroupSize = 1;
+        }
+        if (prevGroupSize >= currGroupSize) {
+            count++;
+        }
+    }
+    return count;
+        
+    }
+}
