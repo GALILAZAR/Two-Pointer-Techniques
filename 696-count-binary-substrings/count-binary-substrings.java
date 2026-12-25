@@ -1,19 +1,24 @@
 class Solution {
     public int countBinarySubstrings(String s) {
-         int prevGroupSize = 0;
+       
+    int prevGroupSize = 0;
     int currGroupSize = 1;
     int count = 0;
+
     for (int i = 1; i < s.length(); i++) {
+
         if (s.charAt(i) == s.charAt(i - 1)) {
             currGroupSize++;
         } else {
+            count += Math.min(prevGroupSize, currGroupSize);
+
             prevGroupSize = currGroupSize;
             currGroupSize = 1;
         }
-        if (prevGroupSize >= currGroupSize) {
-            count++;
-        }
     }
+
+    count += Math.min(prevGroupSize, currGroupSize);
+
     return count;
         
     }
