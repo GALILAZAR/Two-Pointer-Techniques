@@ -5,14 +5,9 @@ class Solution {
 
         for(int i = str.length-1; i>=0; i--)
         {
-            sb.append(str[i]);
-
-            if(i > 0)
-            {
-                sb.append(" ");
-            }
+            sb.append(str[i]+" ");
         }
-        return sb.toString();
+        return sb.toString().trim();
 
         
     }
